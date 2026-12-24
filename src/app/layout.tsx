@@ -1,6 +1,7 @@
-import { Box, Container, Flex, Grid, Theme } from '@radix-ui/themes';
+import { Box, Container, Grid, Section, Theme } from '@radix-ui/themes';
 import '@radix-ui/themes/styles.css';
 import type { Metadata } from 'next';
+import { ThemeProvider } from 'next-themes';
 import { Alegreya } from 'next/font/google';
 
 import { NavBar } from './components/navbar';
@@ -25,20 +26,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={alegreya.className}>
-        <Theme hasBackground={false} scaling="110%">
-          <main className={styles.main}>
-            <Container size="4" width="100%">
-              <Grid columns="12">
-                <Box gridColumn="1 / 13">
-                  <NavBar />
-                </Box>
-                <Box gridColumn="2 / 12">{children}</Box>
-              </Grid>
-            </Container>
-          </main>
-        </Theme>
+        <ThemeProvider attribute="class">
+          <Theme hasBackground={false} scaling="110%">
+            <main className={styles.main}>
+              <Container size="4" width="100%">
+                <Grid columns="12">
+                  <Box gridColumn="1 / 13">
+                    <NavBar />
+                  </Box>
+                  <Box gridColumn="2 / 12">
+                    <Section>{children}</Section>
+                  </Box>
+                </Grid>
+              </Container>
+            </main>
+          </Theme>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,10 +1,9 @@
-import { Avatar, Box, Card, Flex, TabNav, Text } from '@radix-ui/themes';
-
-import { BlogPost } from './blog-post';
+import { Post } from '../components/post';
+import michiganFootball from './michigan-football/michigan-football.jpeg';
 
 const POSTS = [
   {
-    thumbnail: 'michigan-football.jpeg',
+    thumbnail: michiganFootball,
     title: 'Living as a Michigan Football Fan',
     url: 'michigan-football',
   },
@@ -12,9 +11,9 @@ const POSTS = [
 
 export default function Blog() {
   return POSTS.map((post) => (
-    <BlogPost
+    <Post
       key={post.title}
-      thumbnailUrl={`/blog/${post.thumbnail}`}
+      thumbnail={post.thumbnail}
       title={post.title}
       url={`/blog/${post.url}`}
     />

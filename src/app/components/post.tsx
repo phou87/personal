@@ -1,22 +1,22 @@
 import { Card, Flex, Heading } from '@radix-ui/themes';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 
 interface Props {
-  thumbnailUrl: string;
+  thumbnail: StaticImageData;
   title: string;
   url: string;
 }
 
-export function BlogPost(props: Props) {
+export function Post(props: Props) {
   return (
     <Link href={props.url}>
       <Card>
-        <Flex>
+        <Flex gap="3">
           <Image
-            alt="Blog post thumbnail"
+            alt="Post thumbnail"
             height="100"
-            src={props.thumbnailUrl}
+            src={props.thumbnail}
             width="100"
           />
           <Heading>{props.title}</Heading>

@@ -3,3 +3,16 @@ node_modules/
 
 ## Next.js Files
 .next
+
+## MacOS Files
+.DS_Store
+
+## Environment Files
+.env*
+
+## Vercel Files
+.vercel
+
+## TypeScript Files
+*.tsbuildinfo
+next-env.d.ts

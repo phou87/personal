@@ -1,5 +1,6 @@
 interface Props {
   embedSrc: string;
+  title: string;
 }
 
 export function SoundcloudEmbed(props: Props) {
@@ -11,6 +12,7 @@ export function SoundcloudEmbed(props: Props) {
       frameBorder="no"
       allow="autoplay"
       src={props.embedSrc}
+      title={props.title}
     />
   );
 }
